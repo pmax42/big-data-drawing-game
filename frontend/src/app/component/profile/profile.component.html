@@ -1,0 +1,75 @@
+@let user = user$ | async;
+<div class="profile">
+  @if (user) {
+    <div class="profile-container">
+      <mat-card class="rules-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Règles de calcul du score</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <ul>
+            <li>Base : 1000 points par manche réussie</li>
+            <li>Bonus temps : Plus vous trouvez vite, plus vous marquez (jusqu’à 500 points supplémentaires)</li>
+            <li>Bonus confiance IA : Plus l’IA est confiante dans votre dessin, plus vous marquez (jusqu’à 50 points par
+              % de confiance)
+            </li>
+            <li>Bonus de complétion : 500 points si toutes les manches sont réussies</li>
+            <li>Un round raté rapporte 0 point</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stats-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Statistiques de Jeu</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stats-grid scrollable-stats">
+            <div class="stat-item">
+              <label>Score Total:</label>
+              <span>{{ user.stats?.totalScore || 0 }} points</span>
+            </div>
+            <div class="stat-item">
+              <label>Meilleur Score:</label>
+              <span>{{ user.stats?.highScore || 0 }} points</span>
+            </div>
+            <div class="stat-item">
+              <label>Score Moyen par Partie:</label>
+              <span>{{ user.stats?.averageScorePerGame | twoDecimal }} points</span>
+            </div>
+            <div class="stat-item">
+              <label>Parties Jouées:</label>
+              <span>{{ user.stats?.totalGames || 0 }}</span>
+            </div>
+            <div class="stat-item">
+              <label>Rounds Réussis:</label>
+              <span>{{ user.stats?.totalSuccessfulRounds || 0 }}/{{ user.stats?.totalRoundsPlayed || 0 }}</span>
+            </div>
+            <div class="stat-item">
+              <label>Taux de Réussite:</label>
+              <span>{{ user.stats?.winRate | twoDecimal }}%</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Répartition des Rounds</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div echarts [options]="options" class="demo-chart"></div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="tracking-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Suivi des utilisateurs et scores</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div echarts [options]="trackingOptions" class="tracking-chart"></div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

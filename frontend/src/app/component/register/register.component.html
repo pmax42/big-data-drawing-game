@@ -1,0 +1,38 @@
+<mat-card class="register" appearance="outlined">
+  <form (submit)="submit($event)" class="register__form">
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+    <mat-form-field>
+      <mat-label>Nom d'utilisateur</mat-label>
+      <input [formControl]="registerForm.controls.username" matInput>
+      <mat-error *ngIf="registerForm.controls.username.touched && registerForm.controls.username.errors">
+        <ng-container *ngIf="registerForm.controls.username.hasError('required')">
+          Le nom d'utilisateur est requis
+        </ng-container>
+        <ng-container *ngIf="registerForm.controls.username.hasError('minlength')">
+          Le nom d'utilisateur doit contenir au moins 3 caractères
+        </ng-container>
+        <ng-container *ngIf="registerForm.controls.username.hasError('pattern')">
+          Seuls les caractères alphanumériques et _ sont autorisés
+        </ng-container>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Mot de passe</mat-label>
+      <input [formControl]="registerForm.controls.password" type="password" matInput>
+      <mat-error *ngIf="registerForm.controls.password.touched && getPasswordError()">{{ getPasswordError() }}</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Confirmation du mot de passe</mat-label>
+      <input [formControl]="registerForm.controls.confirmPassword" type="password" matInput (input)="registerForm.controls.confirmPassword.updateValueAndValidity()">
+      <mat-error *ngIf="(registerForm.controls.confirmPassword.touched || registerForm.controls.confirmPassword.dirty) && registerForm.hasError('passwordMismatch')">
+        Les mots de passe ne correspondent pas
+      </mat-error>
+    </mat-form-field>
+    <mat-card-actions>
+      <button type="submit" [disabled]="registerForm.invalid" mat-flat-button>S'enregistrer</button>
+      <button type="button" mat-button routerLink="/login">Retour a la connexion</button>
+    </mat-card-actions>
+  </form>
+</mat-card>

@@ -1,0 +1,135 @@
+:host {
+  height: 100%;
+  width: 100%;
+
+  .drawing__container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .prediction-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .prediction-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    min-width: 200px;
+    max-width: 280px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+
+    &.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .prediction-header {
+    margin-bottom: 12px;
+    
+    .prediction-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .prediction-content {
+    .prediction-loading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #666;
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid #e0e0e0;
+        border-top: 2px solid #007acc;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+    }
+
+    .prediction-result {
+      .prediction-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        text-transform: capitalize;
+      }
+
+      .prediction-confidence {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .confidence-bar {
+          flex: 1;
+          height: 6px;
+          background: #e0e0e0;
+          border-radius: 3px;
+          overflow: hidden;
+
+          .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444 0%, #ffaa00 50%, #00aa00 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+          }
+        }
+
+        .confidence-text {
+          font-size: 12px;
+          font-weight: 600;
+          color: #666;
+          min-width: 35px;
+        }
+      }
+    }
+
+    .prediction-error {
+      color: #ff4444;
+      font-size: 14px;
+      text-align: center;
+    }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    .prediction-overlay {
+      top: 5px;
+      right: 5px;
+    }
+
+    .prediction-card {
+      min-width: 160px;
+      max-width: 200px;
+      padding: 12px;
+    }
+
+    .prediction-content .prediction-result .prediction-name {
+      font-size: 16px;
+    }
+  }
+}

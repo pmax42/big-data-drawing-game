@@ -1,0 +1,33 @@
+<div #container class="drawing__container">
+  <canvas #canvas style="display: block; background-color: white"></canvas>
+  
+  <!-- Real-time prediction display -->
+  <div class="prediction-overlay">
+    <div class="prediction-card" [class.visible]="currentPrediction || isLoadingPrediction">
+      <div class="prediction-header">
+        <span class="prediction-label">AI Prediction</span>
+      </div>
+      
+      <div class="prediction-content">
+        <div *ngIf="isLoadingPrediction" class="prediction-loading">
+          <div class="spinner"></div>
+          <span>Analyzing...</span>
+        </div>
+        
+        <div *ngIf="currentPrediction && !isLoadingPrediction" class="prediction-result">
+          <div class="prediction-name">{{ currentPrediction | classWord }}</div>
+          <div class="prediction-confidence">
+            <div class="confidence-bar">
+              <div class="confidence-fill" [style.width.%]="(currentConfidence || 0) * 100"></div>
+            </div>
+            <span class="confidence-text">{{ ((currentConfidence || 0) * 100) | number:'1.1-1' }}%</span>
+          </div>
+        </div>
+        
+        <div *ngIf="predictionError && !isLoadingPrediction" class="prediction-error">
+          <span>Unable to analyze drawing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

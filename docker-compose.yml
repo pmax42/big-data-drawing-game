@@ -1,0 +1,58 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    environment:
+      - NODE_ENV=development
+      - JWT_SECRET=your-development-jwt-secret-key
+      - ML_API_URL=http://ml-api:8000
+      - MONGODB_URI=mongodb://mongodb:27017/pictionary-db
+    command: npm run start:dev
+    depends_on:
+      - ml-api
+      - mongodb
+    restart: unless-stopped
+
+  ml-api:
+    build:
+      context: .
+      dockerfile: ./ml/Dockerfile
+    volumes:
+      - ml-models:/app/models
+      - ml-outputs:/app/outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - MONGODB_URI=mongodb://mongodb:27017/pictionary-db
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:latest
+    container_name: drawing-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  ml-models:
+    name: big-data-ml-models
+  ml-outputs:
+    name: big-data-ml-outputs

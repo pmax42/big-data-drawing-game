@@ -1,0 +1,23 @@
+[flake8]
+# Flake8 configuration for ML service
+max-line-length = 100
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    .env,
+    .env.*,
+    models/,
+    data/
+ignore =
+    # Line too long - handled by Black formatting
+    E501,
+    # Whitespace before ':' - handled by Black
+    E203,
+    # Line break before binary operator - handled by Black
+    W503
+# Show error codes
+show-source = True
+statistics = True
+count = True

@@ -1,0 +1,28 @@
+:host {
+  height: calc(100% - 40px);
+  padding: 20px;
+
+  .history {
+    padding: 10px;
+    flex: 1;
+    height: 100%;
+
+    .bold {
+      font-weight: bold;
+    }
+
+    &__data-row:hover {
+      background-color: #e0e0e0;
+      cursor:  pointer;
+    }
+
+    &__row {
+      padding: 15px 5px;
+      display: flex;
+
+      &__element {
+        flex: 1;
+      }
+    }
+  }
+}

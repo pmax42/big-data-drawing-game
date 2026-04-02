@@ -1,0 +1,38 @@
+<div class="home">
+  <div class="home__right-part">
+    <img src="background.png" class="home__right-part__background">
+    <button routerLink="/draw" mat-fab extended>
+      <mat-icon>play_arrow</mat-icon>
+      Jouer
+    </button>
+  </div>
+  <div class="home__left-part">
+    <mat-card class="home__left-part__ranking" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Classement</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="home__left-part__ranking__row bold">
+          <span class="home__left-part__ranking__row__element">#</span>
+          <span class="home__left-part__ranking__row__element">Nom d'utilisateur</span>
+          <span class="home__left-part__ranking__row__element">Score</span>
+        </div>
+        <mat-divider/>
+        @if (leaderboard$|async; as leaderboardElements) {
+          <div style="overflow: auto">
+            @for (leaderboardElement of leaderboardElements; track leaderboardElement.username) {
+              @if ($index !== 0) {
+                <mat-divider/>
+              }
+              <div class="home__left-part__ranking__row">
+                <span class="home__left-part__ranking__row__element">{{ $index + 1 }}</span>
+                <span class="home__left-part__ranking__row__element">{{ leaderboardElement.username }}</span>
+                <span class="home__left-part__ranking__row__element">{{ leaderboardElement.score }}</span>
+              </div>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

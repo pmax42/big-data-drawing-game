@@ -1,0 +1,93 @@
+<div class="admin">
+  <div class="admin__container">
+    <mat-card appearance="outlined">
+      <mat-card-header style="display: flex; align-items: center; justify-content: space-between">
+        <mat-card-title>
+          Nuage de mots
+        </mat-card-title>
+        <mat-slide-toggle [formControl]="adminForm.controls.cloudWordBest">
+          @if (adminForm.controls.cloudWordBest.value) {
+            Taux de réussite
+          } @else {
+            Taux d'échec
+          }
+        </mat-slide-toggle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (wordCloud$ | async; as option) {
+          <div echarts [options]="option"></div>
+        }
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined">
+      <mat-card-header style="display: flex; align-items: center; justify-content: space-between">
+        <mat-card-title>
+          Pires mots
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @if (flop5$ | async; as option) {
+          <div echarts [options]="option"></div>
+        }
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined">
+      <mat-card-header style="display: flex; align-items: center; justify-content: space-between">
+        <mat-card-title>
+          Performance du model
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @if (modelAccuracy$ | async; as option) {
+          <div echarts [options]="option"></div>
+        }
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>
+          Évolution du taux de réussite dans le temps
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+
+        <div class="admin__container__filters" [formGroup]="performanceFiltersForm">
+          <mat-form-field class="admin__container__filters__input">
+            <mat-label>Période</mat-label>
+            <mat-select formControlName="timePeriod">
+              @for (period of timePeriodOptions; track period.value) {
+                <mat-option [value]="period.value">{{ period.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field class="admin__container__filters__input">
+            <mat-label>Catégorie (optionnel)</mat-label>
+            <mat-select formControlName="categoryFilter">
+              <mat-option [value]="null">Toutes les catégories</mat-option>
+              @for (category of categoryOptions; track category) {
+                <mat-option [value]="category">{{ category | category }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field class="admin__container__filters__input">
+            <mat-label>Joueur (optionnel)</mat-label>
+            <mat-select formControlName="playerFilter">
+              <mat-option [value]="null">Tous les joueurs</mat-option>
+              @if (playersList$ | async; as players) {
+                @for (player of players; track player) {
+                  <mat-option [value]="player">{{ player }}</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        @if (timeEvolutionOption$ | async; as option) {
+          <div echarts [options]="option"></div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

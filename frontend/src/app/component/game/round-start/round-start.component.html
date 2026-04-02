@@ -1,0 +1,17 @@
+<div>
+  <p>Dessin {{data.gameStage}}/{{data.gameSize}}</p>
+  @let status = data.status;
+  @if (status === 'success'){
+    <p>Bravo ! ✅</p>
+    @if (data.roundScore) {
+      <p>Score du round: {{ data.roundScore }} points</p>
+    }
+  } @else if (status === 'fail') {
+    <p>C'est raté ! ❌</p>
+    @if (data.roundScore) {
+      <p>Score du round: {{ data.roundScore }} points</p>
+    }
+  }
+  <p>Le mot à dessiner est : {{data.wordToDraw|classWord}}</p>
+  <button mat-flat-button (click)="startGame($event)">Démarrer</button>
+</div>

@@ -1,0 +1,13 @@
+/.idea
+.DS_Store
+__pycache__/
+/data
+.vscode/
+node_modules/
+dist/
+coverage/
+logs/
+*.log
+*.env
+venv/
+outputs/

@@ -1,0 +1,53 @@
+@let game = game$ | async;
+<div class="final-result__header">
+  <mat-card appearance="outlined" class="final-result__header__card">
+    <mat-card-header class="final-result__header__card__title">Résultat de la partie</mat-card-header>
+    <mat-card-content>
+      <div>Réussite: {{ totalSuccessfulRounds }}/{{ totalRound }}</div>
+      <div style="display: flex; align-items: center">Score total: {{ totalGameScore }} points
+        <button (click)="openRules()" mat-icon-button>
+          <mat-icon>info</mat-icon>
+        </button>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button routerLink="/draw" mat-flat-button>Rejouer</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+<div class="final-result__content">
+  @for (round of game?.rounds; track round.wordId) {
+    <mat-card class="example-card" appearance="outlined">
+      <mat-card-header>
+        <div mat-card-avatar class="example-header-image"></div>
+        <mat-card-title>{{ round.wordId.label |classWord }}</mat-card-title>
+      </mat-card-header>
+      @let url  = imgUrlByRound[$index]|async;
+      @if (url) {
+        <img mat-card-image [src]="url" alt="Photo of a Shiba Inu">
+      } @else {
+        <div style="width: 400px; height: 400px;display: flex; justify-content: center; align-items: center;">
+          <mat-spinner></mat-spinner>
+        </div>
+      }
+      <mat-card-content>
+          <p>
+            @if (round.result.success) {
+              Trouvé en {{ (round.result.timeMs/1000).toFixed(2) }}s ! ✅
+              @if (round.roundScore) {
+                <br>Score: {{ round.roundScore }} points
+              }
+            } @else {
+              Raté ! ❌
+              @if (round.roundScore) {
+                <br>Score: {{ round.roundScore }} points
+              }
+            }
+          </p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button (click)="changeProfilePicture(round.drawing)" mat-button>Mettre en photo de profil</button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

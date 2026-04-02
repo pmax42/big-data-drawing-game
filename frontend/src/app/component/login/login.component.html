@@ -1,0 +1,19 @@
+<mat-card class="login" appearance="outlined">
+  <form (submit)="submit($event)" class="login__form">
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+    <mat-form-field >
+      <mat-label>Nom d'utilisateur</mat-label>
+      <input [formControl]="loginForm.controls.username" matInput>
+    </mat-form-field>
+    <mat-form-field >
+      <mat-label>Mot de passe</mat-label>
+      <input [formControl]="loginForm.controls.password" type="password" matInput>
+    </mat-form-field>
+    <mat-card-actions>
+      <button type="submit" [disabled]="loginForm.invalid" mat-flat-button>Connexion</button>
+      <button type="button" mat-button routerLink="/register">S'enregistrer</button>
+    </mat-card-actions>
+  </form>
+</mat-card>

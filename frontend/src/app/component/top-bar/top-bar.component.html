@@ -1,0 +1,82 @@
+<mat-toolbar>
+  <bdp-main-button></bdp-main-button>
+  <span class="example-spacer"></span>
+  @if (drawingService.wordToDraw) {
+    <div class="word-display">
+      {{ drawingService.wordToDraw|classWord }}
+    </div>
+  }
+  @if (drawingService.drawingTimerValue) {
+    <div class="timer-container">
+      <div class="timer-circle" [ngClass]="{
+        'timer-warning': drawingService.drawingTimerValue <= 10 && drawingService.drawingTimerValue > 5,
+        'timer-danger': drawingService.drawingTimerValue <= 5
+      }">
+        <svg class="timer-svg" viewBox="0 0 40 40">
+          <circle
+            class="timer-background"
+            cx="20"
+            cy="20"
+            r="18">
+          </circle>
+          <circle
+            class="timer-progress"
+            [ngClass]="{
+              'timer-progress-warning': drawingService.drawingTimerValue <= 10 && drawingService.drawingTimerValue > 5,
+              'timer-progress-danger': drawingService.drawingTimerValue <= 5
+            }"
+            cx="20"
+            cy="20"
+            r="18"
+            [style.stroke-dasharray]="getTimerProgress()">
+          </circle>
+        </svg>
+        <span class="timer-text">{{ drawingService.drawingTimerValue }}</span>
+      </div>
+    </div>
+  }
+  <span class="example-spacer"></span>
+  <div class="top-bar__right">
+    @if (drawingService.isDrawing) {
+      <button mat-flat-button (click)="clearCanvas()">Effacer</button>
+    }
+    @let profilePicture = profilePicture$|async;
+    @if (profilePicture) {
+      @if (profilePicture !== 'default') {
+        <img [matMenuTriggerFor]="menu" class="top-bar__right__profile" [src]="profilePicture">
+      } @else {
+        <img [matMenuTriggerFor]="menu" class="top-bar__right__profile" src="/default_profile_picture.jpg">
+      }
+    }
+  </div>
+</mat-toolbar>
+
+<mat-menu #menu="matMenu">
+  <button routerLink="/profile" mat-menu-item>
+    <mat-icon>person</mat-icon>
+    <span>Profile</span>
+  </button>
+  <button routerLink="/history" mat-menu-item>
+    <mat-icon>history</mat-icon>
+    <span>Historique</span>
+  </button>
+  <mat-divider></mat-divider>
+  <button routerLink="/home" mat-menu-item>
+    <mat-icon>home</mat-icon>
+    <span>Accueil</span>
+  </button>
+  @if (userService.getUser()?.roles === 'admin') {
+    <button routerLink="/admin" mat-menu-item>
+      <mat-icon>shield_person</mat-icon>
+      <span>Admin</span>
+    </button>
+  }
+  <button routerLink="/draw" mat-menu-item>
+    <mat-icon>play_arrow</mat-icon>
+    <span>Rejouer</span>
+  </button>
+  <button routerLink="/login" mat-menu-item>
+    <mat-icon>logout</mat-icon>
+    <span>Se déconnecter</span>
+  </button>
+</mat-menu>

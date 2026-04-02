@@ -1,0 +1,57 @@
+:host{
+  height: 100%;
+}
+.profile{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+}
+
+.stats-card, .chart-card {
+  width: 100%;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 0.875rem;
+  }
+
+  span {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.87);
+  }
+}
+
+.demo-chart {
+  height: 300px;
+  width: 100%;
+}
+
+.scrollable-stats {
+  max-height: 350px;
+  overflow-y: auto;
+}

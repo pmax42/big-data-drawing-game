@@ -1,0 +1,22 @@
+<mat-card class="history" appearance="outlined">
+    <div class="history__row bold">
+        <span class="history__row__element">Date</span>
+        <span class="history__row__element">Taux de réussite</span>
+        <span class="history__row__element">Score</span>
+    </div>
+    <mat-divider/>
+    @if (games$|async; as games) {
+        <div style="overflow: auto">
+            @for (game of games; track game._id) {
+                @if ($index !==0) {
+                    <mat-divider/>
+                }
+                <div (click)="viewGameDetail(game)" class="history__row history__data-row">
+                    <span class="history__row__element">{{ game.startTime|dateFormatter }}</span>
+                    <span class="history__row__element">{{ getSuccess(game.rounds) }}</span>
+                    <span class="history__row__element">{{ getGameScore(game) }}</span>
+                </div>
+            }
+        </div>
+    }
+</mat-card>

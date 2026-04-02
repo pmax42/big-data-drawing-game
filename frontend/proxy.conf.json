@@ -1,0 +1,12 @@
+{
+  "/api": {
+    "target": "http://backend:3000",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/ml": {
+    "target": "http://ml-api:8000",
+    "secure": false,
+    "changeOrigin": true
+  }
+} 

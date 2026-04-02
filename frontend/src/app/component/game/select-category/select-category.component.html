@@ -1,0 +1,23 @@
+<div>
+  <h3>Sélectionnez les catégories souhaitées</h3>
+  <span class="example-list-section">
+    <mat-checkbox
+      [checked]="allSelected"
+      (change)="update($event.checked)"
+    >
+      Tous
+    </mat-checkbox>
+  </span>
+  <span>
+    <ul>
+      @for (control of selectionForm.controls; track control) {
+        <li>
+          <mat-checkbox [formControl]="control">
+            {{ categories[$index] | category }}
+          </mat-checkbox>
+        </li>
+      }
+    </ul>
+  </span>
+  <button (click)="startGame($event)" mat-flat-button>Valider</button>
+</div>
